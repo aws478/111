@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>接单平台</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .order { border: 1px solid #eee; margin-bottom: 10px; padding: 10px; border-radius: 5px; }
+        .btn { padding: 8px 20px; background: #4caf50; color: #fff; border: none; border-radius: 3px; cursor: pointer; }
+        .btn[disabled] { background: #ccc; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <h2>可接订单</h2>
+    <div id="orders"></div>
+    <script>
+        // 模拟订单数据
+        const orders = [
+            { id: 1, title: '外卖送餐', desc: '送餐到XX小区', status: '待接单' },
+            { id: 2, title: '文件快递', desc: '文件送到YY公司', status: '待接单' }
+        ];
+
+        function renderOrders() {
+            const container = document.getElementById('orders');
+            container.innerHTML = '';
+            orders.forEach(order => {
+                const orderElem = document.createElement('div');
+                orderElem.className = 'order';
+                orderElem.innerHTML = `
+                    <h3>${order.title}</h3>
+                    <p>${order.desc}</p>
+                    <button class="btn" onclick="acceptOrder(${order.id})" ${order.status !== '待接单' ? 'disabled' : ''}>
+                        ${order.status === '待接单' ? '接单' : '已接单'}
+                    </button>
+                `;
+                container.appendChild(orderElem);
+            });
+        }
+
+        function acceptOrder(id) {
+            const order = orders.find(o => o.id === id);
+            if (order && order.status === '待接单') {
+                order.status = '已接单';
+                alert('接单成功！');
+                renderOrders();
+            }
+        }
+
+        renderOrders();
+    </script>
+</body>
+</html>
